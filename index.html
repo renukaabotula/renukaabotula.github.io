@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Renuka Abotula | Software Developer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #172033;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #172033;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #4f46e5;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px 10%;
+            background: linear-gradient(135deg, #f8f9ff, #ffffff);
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text p:first-child {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin: 10px 0;
+        }
+
+        .hero h1 span {
+            color: #4f46e5;
+        }
+
+        .hero h2 {
+            color: #4f46e5;
+            margin-bottom: 15px;
+        }
+
+        .hero-description {
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 12px 22px;
+            margin-right: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .secondary {
+            border: 2px solid #4f46e5;
+            color: #4f46e5;
+        }
+
+        .hero-photo {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: #e8e7ff;
+            border: 6px solid #4f46e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #4f46e5;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 70px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #172033;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .skills {
+            background: #f8f9ff;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            padding: 22px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .skill-card h3 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: #555;
+        }
+
+        .project {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .project-image {
+            height: 250px;
+            background: #eef0ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f46e5;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .project h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #4f46e5;
+        }
+
+        .tags {
+            margin: 20px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eeeeff;
+            color: #4f46e5;
+            padding: 6px 12px;
+            margin: 4px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .education {
+            background: #f8f9ff;
+        }
+
+        .education-item {
+            background: white;
+            margin-bottom: 18px;
+            padding: 20px;
+            border-left: 5px solid #4f46e5;
+            border-radius: 8px;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #4f46e5;
+            color: white;
+        }
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 60px 6%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-photo {
+                width: 220px;
+                height: 220px;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+
+            .about,
+            .project {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Renuka Abotula</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <p>Hi, I'm</p>
+
+            <h1>Renuka <span>Abotula</span></h1>
+
+            <h2>Aspiring Software Developer</h2>
+
+            <p class="hero-description">
+                B.Tech Computer Science student passionate about
+                software development, programming and building
+                practical technology solutions.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="primary">View My Work</a>
+
+                <a href="#contact" class="secondary">Contact Me</a>
+            </div>
+
+        </div>
+
+
+        <div class="hero-photo">
+            Your Photo
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about">
+
+            <div class="card">
+
+                <p>
+                    I am a B.Tech Computer Science student with a strong
+                    interest in software development and problem solving.
+                    I am currently developing my programming skills in Java
+                    and Python while working on practical projects.
+                </p>
+
+                <br>
+
+                <p>
+                    My goal is to become a skilled Software Developer and
+                    build reliable applications that solve real-world
+                    problems.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <p><strong>Name:</strong> Renuka Abotula</p>
+
+                <p><strong>Degree:</strong> B.Tech</p>
+
+                <p><strong>Branch:</strong> Computer Science</p>
+
+                <p><strong>Career Goal:</strong> Software Developer</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+    <section class="skills" id="skills">
+
+        <h2 class="section-title">Skills</h2>
+
+        <div class="skill-grid">
+
+            <div class="skill-card">
+                <h3>Programming</h3>
+                <p>Java</p>
+                <p>Python</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Web Development</h3>
+                <p>HTML</p>
+                <p>CSS</p>
+                <p>JavaScript</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Database</h3>
+                <p>MySQL</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Tools</h3>
+                <p>VS Code</p>
+                <p>Git & GitHub</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section id="projects">
+
+        <h2 class="section-title">Projects</h2>
+
+        <div class="card project">
+
+            <div class="project-image">
+                AI-Based Cold Chain<br>
+                Monitoring System
+            </div>
+
+            <div>
+
+                <h3>AI-Based Cold Chain Monitoring System</h3>
+
+                <p>
+                    A web-based system designed to monitor temperature
+                    and humidity conditions of cold-chain products and
+                    predict whether the stored product is safe or requires
+                    attention.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Flask</span>
+                    <span class="tag">Machine Learning</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                </div>
+
+                <a href="#" class="primary buttons">
+                    GitHub Repository
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EDUCATION -->
+    <section class="education" id="education">
+
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-item">
+
+            <h3>B.Tech — Computer Science</h3>
+
+            <p>
+                Currently pursuing B.Tech in Computer Science and Engineering.
+            </p>
+
+        </div>
+
+        <div class="education-item">
+
+            <h3>Higher Secondary Education</h3>
+
+            <p>
+                Intermediate education.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <p>
+            I am interested in software development opportunities,
+            internships and learning new technologies.
+        </p>
+
+        <br>
+
+        <p>
+            GitHub:
+            <a href="https://github.com/renukaabotula">
+                github.com/renukaabotula
+            </a>
+        </p>
+
+        <br>
+
+        <p>
+            LinkedIn:
+            <a href="#" target="_blank">
+                Add LinkedIn Profile
+            </a>
+        </p>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 Renuka Abotula | Software Developer Portfolio</p>
+    </footer>
+
+</body>
+</html>
